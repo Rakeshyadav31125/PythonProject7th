@@ -91,3 +91,24 @@ print("2. The scatter plot helps determine whether the number of schools "
 print("3. The student enrollment scatter plot helps identify whether "
       "higher enrollment is associated with higher or lower Class X "
       "pass percentage.")
+
+# Q4. Which district has the highest Class X pass percentage?
+
+class_x_col = 'PASS PERCENTAGE IN CLASS X - (Before Compt.) - 2023-24'
+
+if class_x_col in df.columns:
+
+    highest_class_x_row = df.loc[df[class_x_col].idxmax()]
+
+    highest_class_x_district = highest_class_x_row['District']
+    highest_class_x_percentage = highest_class_x_row[class_x_col]
+
+    print("\nQ4. HIGH SCHOOL (CLASS X)")
+    print("--------------------------------")
+    print(f"District with the highest Class X pass percentage: "
+          f"{highest_class_x_district}")
+    print(f"Highest Class X pass percentage: "
+          f"{highest_class_x_percentage:.2f}%")
+
+else:
+    print(f"Column not found: {class_x_col}")
